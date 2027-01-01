@@ -15,4 +15,4 @@ Comment[pt]=Modificar ambiente de trabalho
 Comment[ru]=Настройка среды рабочего стола
 Comment[sv]=Modifera skrivbordet
 Comment[zh_CN]=桌面配置
-OnlyShowIn=Lumina;
+OnlyShowIn=X-Lumina;
