@@ -314,7 +314,7 @@ void LDesktopUtils::LoadSystemDefaults(bool skipOS, bool resetDefaultApps){
 	if(val.contains("%")){
 	  QString last = val.section("%",1,1).toLower(); //last character
 	  val = val.section("%",0,0);
-          if(last=="h"){ val = QString::number( qRound(screenGeom.height()*val.toDouble())/100 ); }//adjust value to a percentage of the height of the screen
+          if(last=="h"){ val = QString::number( defaultPanelSize(val.toDouble(), screenGeom.size()) ); }//adjust value to a percentage of the height of the screen (width if portrait)
           else if(last=="w"){ val = QString::number( qRound(screenGeom.width()*val.toDouble())/100 ); }//adjust value to a percentage of the width of the screen
         }
         //qDebug() << " -- Adjusted:" << val;
@@ -625,4 +625,9 @@ void LDesktopUtils::MigrateDesktopSettings(QSettings *settings, QString fromID, 
     settings->setValue("panel_"+toID+"."+ filter[i].section("/",0,0).section(".",-1)+"/"+filter[i].section("/",1,-1), settings->value(filter[i]));
     settings->remove(filter[i]);
   }
+}
+
+int LDesktopUtils::defaultPanelSize(double percent, QSize screen){
+  int pixels = qRound( qMin(screen.width(), screen.height())*percent/100.0 );
+  return qMax(pixels, 20); //keep panels usable when created on a very small screen
 }

@@ -25,6 +25,7 @@ LTaskButton::LTaskButton(QWidget *parent, bool smallDisplay) : LTBWidget(parent)
   this->setSizePolicy(QSizePolicy::Maximum, QSizePolicy::Maximum);
   winMenu->setContextMenuPolicy(Qt::CustomContextMenu);
   LWINLIST = 0;
+  textSize = 0;
   connect(this, SIGNAL(customContextMenuRequested(const QPoint&)), this, SLOT(openActionMenu()) );
   connect(this, SIGNAL(clicked()), this, SLOT(buttonClicked()) );
   connect(winMenu, SIGNAL(customContextMenuRequested(const QPoint&)), this, SLOT(openActionMenu()) );
@@ -131,9 +132,14 @@ void LTaskButton::UpdateButton(){
     this->setPopupMode(QToolButton::DelayedPopup);
     this->setMenu(actMenu);
     if(showText){ 
-      QString txt = WINLIST[0].text();
-      if(txt.length()>30){ txt.truncate(27); txt.append("..."); }
-      else if(txt.length()<30){ txt = txt.leftJustified(30, ' '); }
+      //Keep every button the same width, no matter how large the text is (larger text shows less of the title)
+      this->ensurePolished(); //make sure the font is accurate
+      textSize = this->fontInfo().pixelSize();
+      QFontMetrics metrics = this->fontMetrics();
+      int width = 22*QFontMetrics(QApplication::font()).averageCharWidth(); //fits about 27 letters of normal text
+      QString txt = metrics.elidedText(WINLIST[0].text(), Qt::ElideRight, width);
+      int pad = (width - metrics.horizontalAdvance(txt)) / qMax(1, metrics.horizontalAdvance(" "));
+      if(pad>0){ txt.append( QString(pad, ' ') ); }
       this->setText(txt);
      }else if(noicon){ this->setText( cname ); }
     else{ this->setText(""); }
@@ -147,6 +153,10 @@ void LTaskButton::UpdateButton(){
   }
   this->setState(showstate); //Make sure this is after the button setup so that it properly sets the margins/etc
   cstate = showstate; //save this for later
+}
+
+void LTaskButton::UpdateTextSize(){
+  if(showText && textSize!=this->fontInfo().pixelSize()){ UpdateButton(); } //need to re-fit the text
 }
 
 void LTaskButton::UpdateMenus(){

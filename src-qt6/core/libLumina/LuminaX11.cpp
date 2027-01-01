@@ -180,16 +180,23 @@ void LXCB::SetCurrentWorkspace(int number){
 }
 
 //Display Power Management System (DPMS)
+//Not every X server has this extension (VNC servers for example), and XCB shuts down the entire connection
+// (closing the desktop) when a request is made for an extension which does not exist - so always check first
+static bool hasDPMS(){
+  const xcb_query_extension_reply_t *ext = xcb_get_extension_data(LuminaX11Bridge::connection(), &xcb_dpms_id); //cached by XCB
+  return (ext!=0 && ext->present);
+}
+
 // ===== enableDPMS() =====
 void LXCB::enableDPMS(){
   XSetScreenSaver( LuminaX11Bridge::display(), 600, 600, PreferBlanking, DontAllowExposures); //10 minutes - older pre-dpms protocol
-  xcb_dpms_enable(LuminaX11Bridge::connection());
+  if(hasDPMS()){ xcb_dpms_enable(LuminaX11Bridge::connection()); }
 }
 
 // ===== disableDPMS() =====
 void LXCB::disableDPMS(){
   XSetScreenSaver( LuminaX11Bridge::display(), 0, 0, PreferBlanking, DontAllowExposures); //older pre-dpms protocol
-  xcb_dpms_disable(LuminaX11Bridge::connection());
+  if(hasDPMS()){ xcb_dpms_disable(LuminaX11Bridge::connection()); }
 }
 
 // === WindowClass() ===

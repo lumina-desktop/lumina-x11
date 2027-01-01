@@ -224,7 +224,7 @@ void MainWindow::applyProfile(QAction *act)
         settings->setValue(DPrefix + "panels", 1); // number of panels
         // Panel 1 settings (index 0)
         settings->setValue(PPrefix + "0/customColor", false);
-        settings->setValue(PPrefix + "0/height", qRound(QApplication::screens().at(cscreen)->virtualSize().height() * 0.04)); // 4% of screen height
+        settings->setValue(PPrefix + "0/height", LDesktopUtils::defaultPanelSize(4, QApplication::screens().at(cscreen)->size())); // 4% of the screen
         settings->setValue(PPrefix + "0/hidepanel", false);
         settings->setValue(PPrefix + "0/lengthPercent", 100);
         settings->setValue(PPrefix + "0/location", "bottom");

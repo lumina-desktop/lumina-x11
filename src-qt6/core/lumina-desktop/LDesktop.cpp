@@ -165,18 +165,7 @@ void LDesktop::checkResolution(){
       qDebug() << " - New:" << QString::number(scrn.width())+"x"+QString::number(scrn.height());
       qDebug() << " - Scale Factors:" << xscale << yscale;
     }
-    //Update any panels in the config file
-    for(int i=0; i<4; i++){
-      QString PPREFIX = "panel_"+screenID+"."+QString::number(i)+"/"; //same key format LPanel uses (was the old "panel<N>." format, so heights were never rescaled)
-      int ht = settings->value(PPREFIX+"height",-1).toInt();
-      if(ht<1){ continue; } //no panel height defined
-      QString loc = settings->value(PPREFIX+"location","top").toString().toLower();
-      if(loc=="top" || loc=="bottom"){
-        settings->setValue(PPREFIX+"height", (int) ht*yscale); //vertical dimension
-      }else{
-        settings->setValue(PPREFIX+"height", (int) ht*xscale); //horizontal dimension
-      }
-    }
+    //NOTE: Panels are not touched here - their size is only ever changed by the user
     //Update any desktop plugins
     QStringList plugs = settings->value(DPREFIX+"pluginlist").toStringList();
     QFileInfoList files = LSession::handle()->DesktopFiles();

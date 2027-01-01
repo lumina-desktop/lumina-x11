@@ -13,6 +13,7 @@
 #include <QDir>
 #include <QDateTime>
 #include <QSettings>
+#include <QSize>
 
 //Other classes needed
 #include <LUtils.h>
@@ -48,6 +49,11 @@ public:
 
 	//Migrating desktop settings from one ID to another
 	static void MigrateDesktopSettings(QSettings *settings, QString fromID, QString toID);
+
+	//Starting size (pixels) for a new panel, as a percentage of the shorter side of the screen: the height of a normal
+	// monitor, but the width of a portrait one (where a percentage of the height would be far too thick)
+	// NOTE: only for creating default settings - after that the panel size is only ever changed by the user
+	static int defaultPanelSize(double percent, QSize screen);
 
 };
 

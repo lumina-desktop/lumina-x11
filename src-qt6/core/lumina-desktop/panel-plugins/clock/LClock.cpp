@@ -75,26 +75,40 @@ void LClock::updateTime(bool adjustformat){
 	 label = timelabel;
 	button->setToolTip(datelabel);
   }
-  QStringList lines = label.split("\n");
+  QString style = "font-weight: bold;"; //the panel sets the text size
+  button->ensurePolished(); //make sure the font is accurate
   if( this->layout()->direction() == QBoxLayout::TopToBottom ){
     //different routine for vertical text (need newlines instead of spaces)
-    for(int i=0; i<label.count("\n")+1; i++){
-      if(this->size().width() < (this->fontMetrics().horizontalAdvance(label.section("\n",i,i))+10 )&& label.section("\n",i,i).contains(" ")){
-	label.replace(label.section("\n",i,i), label.section("\n",i,i).replace(" ", "\n"));
-        i--;
-      }
+    QFont font = button->font();
+      font.setBold(true);
+      font.setPixelSize( LPPlugin::textSize(this->width()) );
+    //Times can use special (non-breaking) spaces before the AM/PM depending on the locale - allow line breaks there too
+    for(int i=0; i<label.length(); i++){ if(label[i].isSpace() && label[i]!='\n'){ label[i] = ' '; } }
+    //Measure with the same digit everywhere, so the text size does not change with the time
+    QString sample = label;
+    for(int i=0; i<sample.length(); i++){ if(sample[i].isDigit()){ sample[i] = '8'; } }
+    QFontMetrics metrics(font);
+    int space = this->width() - 6 - (2*metrics.horizontalAdvance(" ")); //QToolButton adds this much around the text
+    QStringList lines = label.split("\n");
+    QStringList slines = sample.split("\n");
+    for(int i=0; i<lines.length(); i++){
+      if(metrics.horizontalAdvance(slines[i]) > space){ lines[i].replace(" ", "\n"); slines[i].replace(" ", "\n"); }
     }
-    //label.replace(" ","\n");
-  }else if( this->size().height() < lines.length()*this->fontMetrics().height() ){
+    label = lines.join("\n");
+    slines = slines.join("\n").split("\n");
+    //Shrink the text until the longest line fits
+    int wid = 0;
+    for(int i=0; i<slines.length(); i++){ wid = qMax(wid, metrics.horizontalAdvance(slines[i])); }
+    if(wid>space && space>0){ font.setPixelSize( qMax(6, font.pixelSize()*space/wid) ); }
+    style.append(" font-size: "+QString::number(font.pixelSize())+"px;");
+  }else if( this->size().height() < (label.count("\n")+1)*button->fontMetrics().height() ){
     label.replace("\n",", ");
   }
+  if(button->styleSheet()!=style){ button->setStyleSheet(style); button->ensurePolished(); }
   if(adjustformat){
-    QFont font = LSession::handle()->font();
-      font.setBold(true);
-    button->setFont(font);
    //Check the font/spacing for the display and adjust as necessary
     QStringList lines = label.split("\n");
-    QFontMetrics metrics(font);
+    QFontMetrics metrics = button->fontMetrics();
     if(this->layout()->direction()==QBoxLayout::LeftToRight){
       //horizontal layout
       int wid = 0;

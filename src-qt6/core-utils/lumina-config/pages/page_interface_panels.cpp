@@ -242,6 +242,7 @@ void page_interface_panels::applyProfile(QAction *act){
   QString screenID = QApplication::screens().at(cscreen)->name();
   QString DPrefix = "desktop-"+screenID+"/";
   QString PPrefix = "panel_"+screenID+"."; //NEED TO APPEND PANEL NUMBER (0+)
+  QSize screenSize = QApplication::screens().at(cscreen)->size(); //this screen only (virtualSize() is all the monitors combined)
   qDebug() << "Apply Profile:" << act->whatsThis() << "To Monitor:" << screenID;
   if(act->whatsThis()=="none"){
     settings->setValue(DPrefix+"panels", 0); //number of panels
@@ -249,7 +250,7 @@ void page_interface_panels::applyProfile(QAction *act){
     settings->setValue(DPrefix+"panels", 1); //number of panels
     //Panel 1 settings (index 0)
     settings->setValue(PPrefix+"0/customColor", false);
-    settings->setValue(PPrefix+"0/height", qRound(QApplication::screens().at(cscreen)->virtualSize().height()*0.04)); //4% of screen height
+    settings->setValue(PPrefix+"0/height", LDesktopUtils::defaultPanelSize(4, screenSize)); //4% of the screen
     settings->setValue(PPrefix+"0/hidepanel", false);
     settings->setValue(PPrefix+"0/lengthPercent", 100);
     settings->setValue(PPrefix+"0/location", "bottom");
@@ -259,7 +260,7 @@ void page_interface_panels::applyProfile(QAction *act){
     settings->setValue(DPrefix+"panels", 2); //number of panels
     //Panel 1 settings (index 0)
     settings->setValue(PPrefix+"0/customColor", false);
-    settings->setValue(PPrefix+"0/height", qRound(QApplication::screens().at(cscreen)->virtualSize().height()*0.02)); //2% of screen height
+    settings->setValue(PPrefix+"0/height", LDesktopUtils::defaultPanelSize(2, screenSize)); //2% of the screen
     settings->setValue(PPrefix+"0/hidepanel", false);
     settings->setValue(PPrefix+"0/lengthPercent", 100);
     settings->setValue(PPrefix+"0/location", "top");
@@ -267,7 +268,7 @@ void page_interface_panels::applyProfile(QAction *act){
     settings->setValue(PPrefix+"0/pluginlist", QStringList() << "appmenu" << "desktopbar" << "spacer" << "systemtray" << "clock" << "systemdashboard");
     //Panel 2 settings (index 1)
     settings->setValue(PPrefix+"1/customColor", false);
-    settings->setValue(PPrefix+"1/height", qRound(QApplication::screens().at(cscreen)->virtualSize().height()*0.02)); //2% of screen height
+    settings->setValue(PPrefix+"1/height", LDesktopUtils::defaultPanelSize(2, screenSize)); //2% of the screen
     settings->setValue(PPrefix+"1/hidepanel", false);
     settings->setValue(PPrefix+"1/lengthPercent", 100);
     settings->setValue(PPrefix+"1/location", "bottom");
@@ -277,7 +278,7 @@ void page_interface_panels::applyProfile(QAction *act){
     settings->setValue(DPrefix+"panels", 2); //number of panels
     //Panel 1 settings (index 0)
     settings->setValue(PPrefix+"0/customColor", false);
-    settings->setValue(PPrefix+"0/height", qRound(QApplication::screens().at(cscreen)->virtualSize().height()*0.02)); //2% of screen height
+    settings->setValue(PPrefix+"0/height", LDesktopUtils::defaultPanelSize(2, screenSize)); //2% of the screen
     settings->setValue(PPrefix+"0/hidepanel", false);
     settings->setValue(PPrefix+"0/lengthPercent", 100);
     settings->setValue(PPrefix+"0/location", "top");
@@ -285,7 +286,7 @@ void page_interface_panels::applyProfile(QAction *act){
     settings->setValue(PPrefix+"0/pluginlist", QStringList() << "appmenu" << "taskmanager-nogroups" << "spacer" << "desktopswitcher" << "clock" << "systemtray" << "systemdashboard");
     //Panel 2 settings (index 1)
     settings->setValue(PPrefix+"1/customColor", false);
-    settings->setValue(PPrefix+"1/height", qRound(QApplication::screens().at(cscreen)->virtualSize().height()*0.04)); //4% of screen height
+    settings->setValue(PPrefix+"1/height", LDesktopUtils::defaultPanelSize(4, screenSize)); //4% of the screen
     settings->setValue(PPrefix+"1/hidepanel", false);
     settings->setValue(PPrefix+"1/lengthPercent", 20);
     settings->setValue(PPrefix+"1/location", "bottom");
@@ -295,7 +296,7 @@ void page_interface_panels::applyProfile(QAction *act){
     settings->setValue(DPrefix+"panels", 2); //number of panels
     //Panel 1 settings (index 0)
     settings->setValue(PPrefix+"0/customColor", false);
-    settings->setValue(PPrefix+"0/height", qRound(QApplication::screens().at(cscreen)->virtualSize().height()*0.02)); //2% of screen height
+    settings->setValue(PPrefix+"0/height", LDesktopUtils::defaultPanelSize(2, screenSize)); //2% of the screen
     settings->setValue(PPrefix+"0/hidepanel", false);
     settings->setValue(PPrefix+"0/lengthPercent", 100);
     settings->setValue(PPrefix+"0/location", "top");
@@ -303,7 +304,7 @@ void page_interface_panels::applyProfile(QAction *act){
     settings->setValue(PPrefix+"0/pluginlist", QStringList() << "systemdashboard" <<  "spacer" << "systemtray" << "clock" << "applauncher::lumina-search.desktop");
     //Panel 2 settings (index 1)
     settings->setValue(PPrefix+"1/customColor", false);
-    settings->setValue(PPrefix+"1/height", qRound(QApplication::screens().at(cscreen)->virtualSize().height()*0.04)); //4% of screen height
+    settings->setValue(PPrefix+"1/height", LDesktopUtils::defaultPanelSize(4, screenSize)); //4% of the screen
     settings->setValue(PPrefix+"1/hidepanel", false);
     settings->setValue(PPrefix+"1/lengthPercent", 80);
     settings->setValue(PPrefix+"1/location", "bottom");

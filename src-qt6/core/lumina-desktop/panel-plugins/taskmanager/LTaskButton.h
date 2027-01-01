@@ -44,6 +44,7 @@ public:
 private:
 	QList<LWinInfo> WINLIST;
 	int LWINLIST;
+	int textSize; //font size the current text was fitted for
 	QMenu *actMenu; // action menu (custom context menu)
 	QMenu *winMenu; // window menu (if more than 1)
 	LWinInfo cWin;
@@ -55,6 +56,7 @@ private:
 
 public slots:
 	void UpdateButton(); //re-sync the current window infomation
+	void UpdateTextSize(); //re-fit the text if the font size changed
 	void UpdateMenus(); //re-create the menus (text + icons)
 
 private slots:

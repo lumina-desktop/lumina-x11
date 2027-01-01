@@ -66,7 +66,6 @@ public:
 	  return viswidth;
 	}
 	void prepareToClose();
-	void scalePanel(double xscale, double yscale);
 
 public slots:
 	void UpdatePanel(bool geomonly = false);  //Load the settings file and update the panel appropriately

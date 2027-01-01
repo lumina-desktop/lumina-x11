@@ -16,6 +16,7 @@
 #include <QString>
 #include <QBoxLayout>
 #include <QApplication>
+#include <QFontInfo>
 
 class LPPlugin : public QWidget{
 	Q_OBJECT
@@ -49,6 +50,13 @@ public:
 	
 	QString type(){
 	  return plugintype;
+	}
+
+	//Size (pixels) for the text on a panel, based on how thick the panel is
+	// 35% leaves enough space for 2 lines of text. On thin panels, use the normal font size as long as that fits
+	static int textSize(int thickness){
+	  int normal = QFontInfo(QApplication::font()).pixelSize();
+	  return qMax( 6, qMax(thickness*35/100, qMin(normal, thickness*70/100)) );
 	}
 
 	virtual void AboutToClose(){

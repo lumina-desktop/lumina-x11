@@ -23,6 +23,7 @@
 #include <QTabWidget>
 
 #include <LUtils.h>
+#include <LDesktopUtils.h>
 #include <LuminaXDG.h>
 
 #include "LPlugins.h"

@@ -13,6 +13,9 @@
 
 #define DEBUG 0
 
+//Base stylesheet for every panel (UpdatePanel() adds the text size to this)
+#define PANELSTYLE QString("QToolButton::menu-indicator{ image: none; } QWidget#LuminaPanelBackgroundWidget{ background: transparent; }")
+
 //Is a compositing manager running (real translucency available)? Evaluated once, on first use - not during
 // static initialization (that ran "ps" before QApplication even existed, and earlier in startup than needed).
 //Matches picom (what lumina-session prefers now) as well as compton; it used to match only "compton ... --backend",
@@ -74,7 +77,7 @@ LPanel::LPanel(QSettings *file, QString scr, int num, QWidget *parent, bool rese
 
   this->setWindowTitle("LuminaPanel");
   this->setObjectName("LuminaPanelBackgroundWidget");
-  this->setStyleSheet("QToolButton::menu-indicator{ image: none; } QWidget#LuminaPanelBackgroundWidget{ background: transparent; }");
+  this->setStyleSheet(PANELSTYLE);
   panelArea->setObjectName("LuminaPanelColor");
   layout = new QBoxLayout(QBoxLayout::LeftToRight);
     layout->setContentsMargins(0,0,0,0);
@@ -128,19 +131,6 @@ void LPanel::prepareToClose(){
   this->hide();
 }
 
-void LPanel::scalePanel(double xscale, double yscale){
-  int ht = settings->value(PPREFIX+"height", 30).toInt(); //this is technically the distance into the screen from the edge
-  QString loc = settings->value(PPREFIX+"location","").toString().toLower();
-  if(loc=="top" || loc=="bottom"){
-    ht = qRound(ht*yscale);
-  }else{
-    ht = qRound(ht*xscale);
-  }
-  settings->setValue(PPREFIX+"height", ht);
-  settings->sync();
-  QTimer::singleShot(0, this, SLOT(UpdatePanel()) );
-}
-
 //===========
 // PUBLIC SLOTS
 //===========
@@ -164,6 +154,9 @@ void LPanel::UpdatePanel(bool geomonly){
   int ht = qRound(settings->value(PPREFIX+"height", 30).toDouble()); //this is technically the distance into the screen from the edge
   fullwidth = ht; //save this for later
   if(ht<=1){ ht = 30; } //some kind of error in the saved height - use the default value
+  //Scale the text with the panel (only the buttons directly on the panel - not anything within their menus)
+  QString pstyle = PANELSTYLE+QString(" LPPlugin > QToolButton{ font-size: %1px; }").arg(LPPlugin::textSize(ht));
+  if(this->styleSheet()!=pstyle){ this->setStyleSheet(pstyle); }
   int hidesize = qRound(ht*0.01); //use 1% of the panel size
   if(hidesize<2){ hidesize=2; } //minimum of 2 pixels (need space for the mouse to go over it)
   if(hidden){ viswidth = hidesize; }

@@ -58,6 +58,7 @@ public slots:
 	    for(int i=0; i<BUTTONS.length(); i++){
 	      BUTTONS[i]->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
 	      BUTTONS[i]->setIconSize(sz);
+	      BUTTONS[i]->UpdateTextSize();
 	    }
 	  }else{ //vertical
 	    this->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Expanding);
